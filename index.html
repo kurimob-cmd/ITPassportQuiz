@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITパスポート 過去問 無料クイズ｜解説付き・登録不要で過去問演習</title>
+<meta name="description" content="ITパスポート試験のIPA公開過去問（令和6年度）36問を無料で演習できるクイズ。ストラテジ系・マネジメント系・テクノロジ系の分野別出題、全問解説付き、出典明記。ブラウザだけ・登録不要・スマホ対応、忘却曲線で復習。">
+<link rel="canonical" href="https://kurimob-cmd.github.io/ITPassportQuiz/">
+<meta property="og:title" content="ITパスポート 過去問 無料クイズ｜解説付き・登録不要">
+<meta property="og:description" content="IPA公開過去問（令和6年度）36問、全問解説付き・出典明記。分野別出題と忘却曲線の復習で、ブラウザだけで無料演習。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kurimob-cmd.github.io/ITPassportQuiz/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ITパスポート 過去問 無料クイズ","url":"https://kurimob-cmd.github.io/ITPassportQuiz/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"ITパスポート試験のIPA公開過去問（令和6年度）36問を解説付きで無料演習できるクイズアプリ。登録不要。"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"ITパスポートの過去問を無料で解けますか？","acceptedAnswer":{"@type":"Answer","text":"はい。IPA（独立行政法人情報処理推進機構）が公開した令和6年度ITパスポート試験の公開問題36問を、登録不要・無料で解けます。全問に解説と出典（年度・問番号）を付けています。"}},
+{"@type":"Question","name":"分野別に演習できますか？","acceptedAnswer":{"@type":"Answer","text":"ストラテジ系・マネジメント系・テクノロジ系の3分野から選んで出題できます。全分野ミックスや1問だけの演習も可能です。"}},
+{"@type":"Question","name":"間違えた問題を復習できますか？","acceptedAnswer":{"@type":"Answer","text":"解いた問題は忘却曲線（1日・3日・7日・14日・30日）に沿って復習に出てきます。記録は端末のブラウザ内にだけ保存されます。"}}]}
+</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#eef2f7;color:#1c2733;display:flex;flex-direction:column;align-items:center;padding:14px 8px 90px;min-height:100dvh}
+h1{font-size:22px;margin:4px 0 2px;text-align:center}
+.sub{font-size:13px;color:#3d5064;margin-bottom:12px;text-align:center;line-height:1.6}
+.panel{background:#fff;border-radius:14px;padding:16px;width:min(96vw,640px);box-shadow:0 4px 18px #0001}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;margin-bottom:10px}
+.tag{background:#e3ecf7;color:#1d4470;border-radius:999px;padding:3px 10px;font-weight:bold}
+.tag.calc{background:#fde8e0;color:#8a3218}
+.tag.src{background:#eef2f7;color:#3d5064;font-weight:normal}
+#q{font-size:17px;line-height:1.7;white-space:pre-wrap;margin:6px 0 14px}
+.choice{display:block;width:100%;min-height:44px;text-align:left;background:#f4f7fb;color:#1c2733;border:2px solid #c9d8e8;border-radius:10px;padding:13px;margin:8px 0;font-size:16px;line-height:1.6;cursor:pointer;font-family:inherit}
+.choice.correct{background:#e2f5e6;border-color:#1e7a3c}
+.choice.wrong{background:#fde8e0;border-color:#b02a24}
+.choice:disabled{cursor:default;color:#1c2733}
+#explain{display:none;background:#fff8e6;border:1px solid #d9bd6a;border-radius:10px;padding:12px;font-size:16px;line-height:1.7;white-space:pre-wrap;margin-top:12px}
+.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-weight:bold;background:#1d4470;color:#fff;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;font-size:16px;min-height:44px}
+button.sub2{background:#3d5064}
+select{font-size:16px;padding:11px;border-radius:10px;border:1px solid #9db4cc;font-family:inherit;min-height:44px;background:#fff;color:#1c2733}
+#score{font-size:14px;color:#3d5064;margin-top:10px}
+#calcBtn{position:fixed;right:16px;bottom:16px;background:#9c3a20;border-radius:999px;padding:16px 22px;font-size:17px;box-shadow:0 6px 20px #0004;z-index:10}
+#calc{display:none;position:fixed;right:16px;bottom:84px;width:min(280px,92vw);background:#1c2733;border-radius:16px;padding:14px;box-shadow:0 10px 30px #0006;z-index:10}
+#calcDisp{background:#0d141c;color:#9fe8b1;font-family:monospace;font-size:22px;text-align:right;padding:12px;border-radius:8px;min-height:52px;word-break:break-all}
+#calcKeys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+#calcKeys button{background:#2c3a49;padding:14px 0;font-size:17px;border-radius:9px;min-height:44px}
+#calcKeys button.op{background:#1d4470}
+#calcKeys button.eq{background:#9c3a20}
+.info{width:min(96vw,640px);margin-top:18px;background:#fff;border-radius:14px;padding:18px 20px;line-height:1.85;font-size:15px}
+.info h2{font-size:18px;margin:14px 0 6px}
+.info h2:first-child{margin-top:0}
+.info p,.info li{margin:4px 0}
+.info ul{padding-left:1.3em;margin:4px 0}
+footer{font-size:12.5px;color:#3d5064;margin-top:14px;text-align:center;line-height:1.7;padding:0 8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid #1d4470;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+.row label{font-size:14px;font-weight:bold;color:#3d5064}
+</style>
+</head>
+<body>
+<h1>📗 ITパスポート 過去問クイズ</h1>
+<div class="sub">IPA公開過去問（令和6年度）全36問・全問解説付き・無料・登録不要<br>分野別出題／忘却曲線で復習／計算問題は右下の電卓で</div>
+<main class="panel">
+  <div class="row" style="margin-top:0">
+    <label for="cat">分野</label>
+    <select id="cat">
+      <option value="">全分野</option><option>ストラテジ系</option>
+      <option>マネジメント系</option><option>テクノロジ系</option>
+    </select>
+    <label for="count">問題数</label>
+    <select id="count"><option>10</option><option>20</option><option>36</option></select>
+    <button id="startBtn">スタート</button>
+    <button class="sub2" id="oneBtn">1問だけ</button>
+    <button class="sub2" id="reviewBtn">🔁 復習</button>
+  </div>
+  <div id="score" aria-live="polite"></div>
+  <div id="quiz" style="display:none">
+    <div class="meta"><span class="tag" id="qcat"></span><span class="tag calc" id="qcalc" style="display:none">🧮 計算問題</span><span class="tag" id="qnum"></span><span class="tag src" id="qsrc"></span></div>
+    <div id="q"></div>
+    <div id="choices" role="group" aria-label="選択肢"></div>
+    <div id="explain" aria-live="polite"></div>
+    <div class="row"><button id="nextBtn" style="display:none">次へ →</button></div>
+  </div>
+  <div id="result" style="display:none" aria-live="polite"></div>
+</main>
+
+<section class="info" aria-label="このアプリについて">
+<h2>ITパスポート過去問を無料で演習</h2>
+<p>ITパスポート試験は、ITを利活用するすべての社会人・学生を対象とした国家試験です。このアプリでは、独立行政法人情報処理推進機構（IPA）が公開した<strong>令和6年度ITパスポート試験の公開問題</strong>から36問を収録し、無料・登録不要で過去問演習ができます。問題文と選択肢は公式公開問題そのままで、各問に出典（年度・問番号）を明記しています。表示の都合で選択肢の順序は毎回シャッフルし、表形式の問題はテキストに直しています（改変の明記）。解説は本アプリ独自のものです。</p>
+<h2>使い方</h2>
+<ul>
+<li><strong>分野を選ぶ</strong>：ストラテジ系（経営・法務など）／マネジメント系（プロジェクト・サービス管理）／テクノロジ系（コンピュータ・セキュリティ）の3分野から12問ずつ収録。全分野ミックスも選べます。</li>
+<li><strong>問題数を選んでスタート</strong>：10問・20問・36問、または「1問だけ」のスキマ時間演習。答えを選ぶとすぐに正誤と解説が表示されます。</li>
+<li><strong>復習</strong>：解いた問題は忘却曲線に沿って1日→3日→7日→14日→30日後に復習に出てきます。不正解だと間隔がリセットされるので、苦手な問題ほど繰り返し解けます。</li>
+<li><strong>電卓</strong>：損益計算や稼働率などの計算問題には、右下の電卓ボタンが使えます。</li>
+</ul>
+<h2>よくある質問（FAQ）</h2>
+<p><strong>Q. 本当に無料ですか？登録は必要ですか？</strong><br>A. 無料で、登録もインストールも不要です。ブラウザだけで動き、学習記録はあなたの端末の中だけに保存されます。</p>
+<p><strong>Q. 問題の出典はどこですか？</strong><br>A. 全問IPAの公開問題（令和6年度）です。各問の上部に「出典：令和6年度 ITパスポート試験 公開問題 問○」と表示します。IPAの利用条件に基づき、許諾不要・出典明記で掲載しています。</p>
+<p><strong>Q. 合格ラインの目安は？</strong><br>A. ITパスポートは総合600点／1,000点以上、かつ各分野300点以上が合格基準です。まずは全分野で6割以上を安定して取れる状態を目指しましょう。</p>
+<p lang="en">Free IT Passport (Japan) past-exam quiz: 36 official IPA questions from 2024 with explanations, by category, no sign-up.</p>
+</section>
+
+<footer>過去問はIPA公開問題より（出典明記・選択肢順シャッフル等の改変あり）／解説は独自作成<br>ブラウザだけ・登録不要・無料 · データは端末の中だけ</footer>
+<div style="text-align:center;padding:2px 12px 16px"><a data-github-link="1" href="https://github.com/kurimob-cmd/ITPassportQuiz" target="_blank" rel="noopener" aria-label="GitHubリポジトリ（新しいタブで開く）" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;color:#1d4470;font-size:13px;line-height:1.4;text-decoration:underline;text-underline-offset:3px">GitHub</a></div>
+
+<button id="calcBtn" aria-expanded="false" aria-controls="calc">🧮 電卓</button>
+<div id="calc">
+  <div id="calcDisp" role="status" aria-live="polite">0</div>
+  <div id="calcKeys"></div>
+</div>
+<script>
+"use strict";
+/* [分野, 計算?, 問題, [選択肢4], 正解index, 解説, 出典]  全問: 令和6年度 ITパスポート試験 公開問題（IPA） */
+const Q=[
+["ストラテジ系",0,"マーケティングオートメーション（MA）に関する記述として，最も適切なものはどれか。",["企業内に蓄積された大量のデータを分析して，事業戦略などに有効活用する。","小売業やサービス業において，販売した商品単位の情報の収集・蓄積及び分析を行う。","これまで人間が手作業で行っていた定型業務を，AIや機械学習などを取り入れたソフトウェアのロボットが代行することによって自動化や効率化を図る。","見込み顧客の抽出，獲得，育成などの営業活動を効率化する。"],3,"MAは見込み顧客の獲得・育成といったマーケティング活動を自動化する仕組みです。データ分析はBI、商品単位の販売情報はPOS、定型業務の代行はRPAの説明です。","令和6年度 問1"],
+["ストラテジ系",0,"情報システムに不正に侵入し，サービスを停止させて社会的混乱を生じさせるような行為に対して，国全体で体系的に防御施策を講じるための基本理念を定め，国の責務などを明らかにした法律はどれか。",["公益通報者保護法","サイバーセキュリティ基本法","不正アクセス禁止法","プロバイダ責任制限法"],1,"「基本理念」「国の責務」がキーワードで、サイバーセキュリティ基本法です。不正アクセス禁止法は不正アクセス行為そのものを禁じる法律です。","令和6年度 問2"],
+["ストラテジ系",0,"未来のある時点に目標を設定し，そこを起点に現在を振り返り，目標実現のために現在すべきことを考える方法を表す用語として，最も適切なものはどれか。",["PoC（Proof of Concept）","PoV（Proof of Value）","バックキャスティング","フォアキャスティング"],2,"未来の目標から逆算して今やることを決めるのがバックキャスティングです。現在の延長で将来を考えるフォアキャスティングと対になります。","令和6年度 問3"],
+["ストラテジ系",0,"技術戦略の策定や技術開発の推進といった技術経営に直接の責任をもつ役職はどれか。",["CEO","CFO","COO","CTO"],3,"技術担当の最高責任者はCTO（Chief Technology Officer）です。CEOは経営全体、CFOは財務、COOは業務執行の責任者です。","令和6年度 問6"],
+["ストラテジ系",1,"表はA社の期末の損益計算書から抜粋した資料である。当期純利益が800百万円であるとき，販売費及び一般管理費は何百万円か。\n（単位：百万円）売上高 8,000／売上原価 6,000／販売費及び一般管理費 （空欄）／営業外収益 150／営業外費用 50／特別利益 60／特別損失 10／法人税等 350",["850","900","1,000","1,200"],2,"当期純利益800から逆算します。税引前利益＝800＋350＝1,150、経常利益＝1,150−60＋10＝1,100、営業利益＝1,100−150＋50＝1,000。売上総利益は8,000−6,000＝2,000なので、販管費＝2,000−1,000＝1,000百万円です。","令和6年度 問8"],
+["ストラテジ系",0,"企業の戦略立案やマーケティングなどで使用されるフェルミ推定に関する記述として，最も適切なものはどれか。",["正確に算出することが極めて難しい数量に対して，把握している情報と論理的な思考プロセスによって概数を求める手法である。","特定の集団と活動を共にしたり，人々の動きを観察したりすることによって，慣習や嗜好，地域や組織を取り巻く文化を類推する手法である。","入力データと出力データから，その因果関係を統計的に推定する手法である。","有識者のグループに繰り返し同一のアンケート調査とその結果のフィードバックを行うことによって，ある分野の将来予測に関する総意を得る手法である。"],0,"フェルミ推定は、直接数えられない量を手がかりと論理で概算する手法です。観察はエスノグラフィ、専門家アンケートの反復はデルファイ法です。","令和6年度 問9"],
+["ストラテジ系",0,"品質に関する組織やプロセスの運営管理を標準化し，マネジメントの質や効率の向上を目的とした方策として，適切なものはどれか。",["ISMSの導入","ISO 9001の導入","ITILの導入","プライバシーマークの取得"],1,"ISO 9001は品質マネジメントシステムの国際規格です。ISMSは情報セキュリティ、ITILはITサービス管理の事例集、プライバシーマークは個人情報保護の認定制度です。","令和6年度 問11"],
+["ストラテジ系",0,"ある商品の販売量と気温の関係が一次式で近似できるとき，予測した気温から商品の販売量を推定する手法として，適切なものはどれか。",["回帰分析","線形計画法","デルファイ法","パレート分析"],0,"2つの量の関係を式で表し、一方から他方を推定するのが回帰分析です。線形計画法は制約下の最適化、パレート分析は重点項目の抽出に使います。","令和6年度 問14"],
+["ストラテジ系",0,"必要な時期に必要な量の原材料や部品を調達することによって，工程間の在庫をできるだけもたないようにする生産方式はどれか。",["BPO","CIM","JIT","OEM"],2,"JIT（Just In Time）は必要なものを必要なときに必要な量だけ調達し、在庫を最小化する方式です。BPOは業務委託、OEMは相手先ブランドでの製造です。","令和6年度 問15"],
+["ストラテジ系",0,"RPAが適用できる業務として，最も適切なものはどれか。",["ゲームソフトのベンダーが，ゲームソフトのプログラムを自動で改善する業務","従業員の交通費精算で，交通機関利用区間情報と領収書データから精算伝票を作成する業務","食品加工工場で，産業用ロボットを用いて冷凍食品を自動で製造する業務","通信販売業で，膨大な顧客の購買データから顧客の購買行動に関する新たな法則を見つける業務"],1,"RPAはPC上の定型的な事務作業をソフトウェアロボットが代行する技術です。伝票作成のような決まった手順の作業が適しています。工場の産業用ロボットとは別物です。","令和6年度 問16"],
+["ストラテジ系",0,"コーポレートガバナンスを強化した事例として，最も適切なものはどれか。",["女性が活躍しやすくするために労務制度を拡充した。","迅速な事業展開のために，他社の事業を買収した。","独立性の高い社外取締役の人数を増やした。","利益が得られにくい事業から撤退した。"],2,"コーポレートガバナンスは経営を監視・統制する仕組みです。独立性の高い社外取締役の増員は、経営への監督を強める代表例です。","令和6年度 問18"],
+["ストラテジ系",0,"ある銀行では，システムの接続仕様を外部に公開し，あらかじめ契約を結んだ外部事業者のアクセスを認めることによって，利便性の高い，高度なサービスを展開しやすくしている。このような取組を表す用語として，最も適切なものはどれか。",["BPO","RPA","オープンAPI","技術経営"],2,"接続仕様（API）を外部事業者に公開して連携を認める取組がオープンAPIです。銀行とフィンテック企業の連携でよく使われます。","令和6年度 問19"],
+["マネジメント系",0,"プロジェクトに該当する事例として，適切なものだけを全て挙げたものはどれか。\na 会社合併に伴う新組織への移行\nb 社内システムの問合せや不具合を受け付けるサービスデスクの運用\nc 新規の経理システム導入に向けたプログラム開発\nd 毎年度末に実施する会計処理",["a，c","b，c","b，d","c"],0,"プロジェクトは期限と成果物が決まった一回限りの活動です。aとcが該当し、運用や毎年の会計処理は定常業務です。","令和6年度 問36"],
+["マネジメント系",0,"システム開発プロジェクトを終結する時に，プロジェクト統合マネジメントで実施する活動として，最も適切なものはどれか。",["工程の進捗の予定と実績の差異を分析する。","作成した全ての成果物の一覧を確認する。","総費用の予算と実績の差異を分析する。","知識や教訓を組織の資産として登録する。"],3,"終結時には得られた教訓を組織の資産として残し、次に活かします。進捗はタイム、費用はコスト、成果物の範囲はスコープの管理です。","令和6年度 問37"],
+["マネジメント系",1,"あるシステムの運用において，利用者との間でSLAを交わし，利用可能日を月曜日から金曜日，1日の利用可能時間を7時から22時まで，稼働率を98％以上で合意した。1週間の運用において，障害などでシステムの停止を許容できる時間は最大何時間か。",["0.3","1.5","1.8","2.1"],1,"1週間の利用可能時間は15時間×5日＝75時間。稼働率98％以上なら停止は2％まで許容されるので、75×0.02＝1.5時間が上限です。","令和6年度 問38"],
+["マネジメント系",0,"サービスデスクを評価するためには適切なKPIを定めて評価する必要がある。顧客満足度を高めるために値が小さい方が良いKPIとして，適切なものだけを全て挙げたものはどれか。\na SLAで合意された目標時間内に対応が完了したインシデント件数の割合\nb 1回の問合せで解決ができたインシデント件数の割合\nc 二次担当へエスカレーションされたインシデント件数の割合\nd 利用者がサービスデスクの担当者につながるまでに費やした時間",["a，b","a，d","b，c","c，d"],3,"エスカレーション割合（c）と、つながるまでの時間（d）は小さいほど良い指標です。aとbは大きいほど良い指標です。","令和6年度 問39"],
+["マネジメント系",0,"アジャイル開発に関する記述として，最も適切なものはどれか。",["開発する機能を小さい単位に分割して，優先度の高いものから短期間で開発とリリースを繰り返す。","共通フレームを適用して要件定義，設計などの工程名及び作成する文書を定義する。","システム開発を上流工程から下流工程まで順番に進めて，全ての開発工程が終了してからリリースする。","プロトタイプを作成して利用者に確認を求め，利用者の評価とフィードバックを行いながら開発を進めていく。"],0,"アジャイルは小さく作って短い周期でリリースを繰り返します。順番に進めるのはウォーターフォール、試作品で確認するのはプロトタイピングです。","令和6年度 問40"],
+["マネジメント系",0,"システム監査人の役割として，適切なものだけを全て挙げたものはどれか。\na 監査手続の種類，実施時期，適用範囲などについて，監査計画を立案する。\nb 監査の目的に応じた監査報告書を作成し，社内に公開する。\nc 監査報告書にある改善提案に基づく改善の実施を監査対象部門に指示する。\nd 監査報告書にある改善提案に基づく改善の実施状況をモニタリングする。",["a，b","a，d","b，c","c，d"],1,"監査人は計画の立案（a）と改善状況の確認（d）を担います。報告書は依頼者へ提出するもので社内公開はせず、改善の実施を指示する権限もありません。","令和6年度 問42"],
+["マネジメント系",0,"提供しているITシステムが事業のニーズを満たせるように，人材，プロセス，情報技術を適切に組み合わせ，継続的に改善して管理する活動として，最も適切なものはどれか。",["ITサービスマネジメント","システム監査","ヒューマンリソースマネジメント","ファシリティマネジメント"],0,"ITサービスを事業のニーズに合わせて継続改善する活動がITサービスマネジメントです。対象が人ならHRM、施設ならファシリティマネジメントです。","令和6年度 問44"],
+["マネジメント系",0,"本番稼働後の業務遂行のために，業務別にサービス利用方法の手順を示した文書として，最も適切なものはどれか。",["FAQ","サービスレベル合意書","システム要件定義書","利用者マニュアル"],3,"業務ごとの使い方・手順を示すのは利用者マニュアルです。SLAは品質の合意書、要件定義書は開発側の文書です。","令和6年度 問45"],
+["マネジメント系",0,"ソフトウェアの開発におけるDevOpsに関する記述として，最も適切なものはどれか。",["開発側が重要な機能のプロトタイプを作成し，顧客とともにその性能を実測して妥当性を評価する。","開発側では，開発の各工程でその工程の完了を判断した上で次工程に進み，総合テストで利用者が参加して操作性の確認を実施した後に運用側に引き渡す。","開発側と運用側が密接に連携し，自動化ツールなどを活用して機能の導入や更新などを迅速に進める。","システム開発において，機能の拡張を図るために，固定された短期間のサイクルを繰り返しながらプログラムを順次追加する。"],2,"DevOpsは開発と運用が連携し、自動化で導入・更新を速める考え方です。短いサイクルの反復はアジャイルの説明です。","令和6年度 問47"],
+["マネジメント系",0,"ソフトウェア製品の品質特性を，移植性，機能適合性，互換性，使用性，信頼性，性能効率性，セキュリティ，保守性に分類したとき，RPAソフトウェアの使用性に関する記述として，最も適切なものはどれか。",["RPAが稼働するPCのOSが変わっても動作する。","RPAで指定した時間及び条件に基づき，適切に自動処理が実行される。","RPAで操作対象となるアプリケーションソフトウェアがバージョンアップされても，簡単な設定変更で対応できる。","RPAを利用したことがない人でも，簡単な教育だけで利用可能になる。"],3,"使用性は習得しやすさ・使いやすさです。OSが変わっても動くのは移植性、設定変更で対応できるのは保守性です。","令和6年度 問50"],
+["マネジメント系",0,"システム開発プロジェクトにおいて，テスト中に発見された不具合の再発防止のために不具合分析を行うことにした。テスト結果及び不具合の内容を表に記入し，不具合ごとに根本原因を突き止めた後に，根本原因ごとに集計を行い発生頻度の多い順に並べ，主要な根本原因の特定を行った。ここで利用した図表のうち，根本原因を集計し，発生頻度順に並べて棒グラフで示し，累積値を折れ線グラフで重ねて示したものはどれか。",["散布図","チェックシート","特性要因図","パレート図"],3,"頻度順の棒グラフに累積の折れ線を重ねた図がパレート図です。主要な原因を絞り込むのに使います。特性要因図は原因の洗い出し用です。","令和6年度 問51"],
+["マネジメント系",0,"ITガバナンスに関する次の記述中のaに入れる字句として，最も適切なものはどれか。\n経営者は，aの事業の目的を支援する観点で，効果的，効率的かつ受容可能なaのITの利用について評価する。",["過去と現在","現在","現在と将来","将来"],2,"ITガバナンスでは、現在だけでなく将来の事業目的とIT利用も評価の対象です。過去は対象になりません。","令和6年度 問53"],
+["テクノロジ系",0,"PCにおいて，電力供給を断つと記憶内容が失われるメモリ又は記憶媒体はどれか。",["DVD-RAM","DRAM","ROM","フラッシュメモリ"],1,"DRAMは電源を切ると内容が消える揮発性メモリで、主記憶に使われます。ROMやフラッシュメモリは不揮発性です。","令和6年度 問56"],
+["テクノロジ系",0,"文書作成ソフトや表計算ソフトなどにおいて，一連の操作手順をあらかじめ定義しておき，実行する機能はどれか。",["オートコンプリート","ソースコード","プラグアンドプレイ","マクロ"],3,"操作手順を登録してまとめて自動実行する機能がマクロです。オートコンプリートは入力候補の表示、プラグアンドプレイは機器の自動認識です。","令和6年度 問58"],
+["テクノロジ系",0,"OCRの役割として，適切なものはどれか。",["10cm程度の近距離にある機器間で無線通信する。","印刷文字や手書き文字を認識し，テキストデータに変換する。","デジタル信号処理によって，人工的に音声を作り出す。","利用者の指先などが触れたパネル上の位置を検出する。"],1,"OCR（光学的文字認識）は文字を読み取ってテキストデータに変換します。近距離無線はNFC、音声を作るのは音声合成です。","令和6年度 問59"],
+["テクノロジ系",0,"cookieを説明したものはどれか。",["Webサイトが，Webブラウザを通じて訪問者のPCにデータを書き込んで保存する仕組み又は保存されるデータのこと","Webブラウザが，アクセスしたWebページをファイルとしてPCのハードディスクに一時的に保存する仕組み又は保存されるファイルのこと","Webページ上で，Webサイトの紹介などを目的に掲載されている画像のこと","ブログの機能の一つで，リンクを張った相手に対してその旨を通知する仕組みのこと"],0,"cookieはサイトがブラウザ経由で端末に保存する小さなデータです。ページの一時保存はキャッシュ、リンク通知はトラックバックです。","令和6年度 問61"],
+["テクノロジ系",0,"SSDの全てのデータを消去し，復元できなくする方法として用いられているものはどれか。",["Secure Erase","磁気消去","セキュアブート","データクレンジング"],0,"Secure Eraseは記憶装置の全領域を消去して復元できなくする命令です。磁気消去は磁気ディスク向けで、SSDには向きません。","令和6年度 問63"],
+["テクノロジ系",0,"情報セキュリティのリスクマネジメントにおけるリスクへの対応を，リスク共有，リスク回避，リスク保有及びリスク低減の四つに分類するとき，リスク共有の例として，適切なものはどれか。",["災害によるシステムの停止時間を短くするために，遠隔地にバックアップセンターを設置する。","情報漏えいによって発生する損害賠償や事故処理の損失補填のために，サイバー保険に加入する。","電子メールによる機密ファイルの流出を防ぐために，ファイルを添付した電子メールの送信には上司の許可を必要とする仕組みにする。","ノートPCの紛失や盗難による情報漏えいを防ぐために，HDDを暗号化する。"],1,"保険加入は損失の負担を他者と分け合うリスク共有（移転）です。バックアップや暗号化は影響・発生率を下げるリスク低減です。","令和6年度 問64"],
+["テクノロジ系",0,"PKIにおけるCA（Certificate Authority）の役割に関する記述として，適切なものはどれか。",["インターネットと内部ネットワークの間にあって，内部ネットワーク上のコンピュータに代わってインターネットにアクセスする。","インターネットと内部ネットワークの間にあって，パケットフィルタリング機能などを用いてインターネットから内部ネットワークへの不正アクセスを防ぐ。","利用者に指定されたドメイン名を基にIPアドレスとドメイン名の対応付けを行い，利用者を目的のサーバにアクセスさせる。","利用者の公開鍵に対する公開鍵証明書の発行や失効を行い，鍵の正当性を保証する。"],3,"CA（認証局）は公開鍵証明書を発行・失効し、鍵の持ち主を保証します。代理アクセスはプロキシ、名前の対応付けはDNSです。","令和6年度 問66"],
+["テクノロジ系",0,"情報デザインで用いられる概念であり，部屋のドアノブの形で開閉の仕方を示唆するというような，人間の適切な行動を誘発する知覚可能な手掛かりのことを何と呼ぶか。",["NUI（Natural User Interface）","ウィザード","シグニファイア","マルチタッチ"],2,"操作方法を示唆する知覚可能な手掛かりがシグニファイアです。ウィザードは対話形式で設定を進める仕組みです。","令和6年度 問68"],
+["テクノロジ系",1,"障害に備えるために，4台のHDDを使い，1台分の容量をパリティ情報の記録に使用するRAID5を構成する。1台のHDDの容量が1Tバイトのとき，実効データ容量はおよそ何バイトか。",["2T","3T","4T","5T"],1,"RAID5の実効容量は（台数−1）×1台の容量です。(4−1)×1T＝3Tバイトになります。","令和6年度 問69"],
+["テクノロジ系",0,"ESSIDをステルス化することによって得られる効果として，適切なものはどれか。",["アクセスポイントと端末間の通信を暗号化できる。","アクセスポイントに接続してくる端末を認証できる。","アクセスポイントへの不正接続リスクを低減できる。","アクセスポイントを介さず，端末同士で直接通信できる。"],2,"ESSIDを見せなくすることで、知らない第三者が接続しにくくなり不正接続リスクを下げられます。暗号化や認証の代わりにはなりません。","令和6年度 問70"],
+["テクノロジ系",0,"インターネットで使用されているドメイン名の説明として，適切なものはどれか。",["Web閲覧や電子メールを送受信するアプリケーションが使用する通信規約の名前","コンピュータやネットワークなどを識別するための名前","通信を行うアプリケーションを識別するための名前","電子メールの宛先として指定する相手の名前"],1,"ドメイン名はコンピュータやネットワークを識別する名前で、DNSがIPアドレスと対応付けます。通信規約の名前はプロトコル名です。","令和6年度 問71"],
+["テクノロジ系",0,"トランザクション処理に関する記述のうち，適切なものはどれか。",["コミットとは，トランザクションが正常に処理されなかったときに，データベースをトランザクション開始前の状態に戻すことである。","排他制御とは，トランザクションが正常に処理されたときに，データベースの内容を確定させることである。","ロールバックとは，複数のトランザクションが同時に同一データを更新しようとしたときに，データの矛盾が起きないようにすることである。","ログとは，データベースの更新履歴を記録したファイルのことである。"],3,"ログは更新履歴の記録です。確定がコミット、取消がロールバック、同時更新の矛盾防止が排他制御です。","令和6年度 問74"]
+];
+let deck=[],idx=0,score=0,answered=false;
+/* 忘却曲線（Leitner式）: 正解で箱が上がり間隔が延びる。不正解で箱1に戻る */
+const INTERVALS=[1,3,7,14,30];
+let srs={};
+try{srs=JSON.parse(localStorage.getItem("itpassport.srs.v1")||"{}");}catch(e){}
+function saveSrs(){try{localStorage.setItem("itpassport.srs.v1",JSON.stringify(srs));}catch(e){}}
+function dueCount(){const now=Date.now();return Q.filter((q,i)=>srs[i]&&srs[i].due<=now).length;}
+function updateReviewBtn(){document.getElementById("reviewBtn").textContent="🔁 復習（"+dueCount()+"問）";}
+function record(qi,ok){
+  const cur=srs[qi]||{box:-1,due:0};
+  cur.box=ok?Math.min(INTERVALS.length-1,cur.box+1):0;
+  cur.due=Date.now()+INTERVALS[cur.box]*86400000;
+  srs[qi]=cur;saveSrs();updateReviewBtn();
+}
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(n,reviewOnly){
+  const cat=$("cat").value;
+  const now=Date.now();
+  let pool=Q.map((q,i)=>({q,i})).filter(x=>(!cat||x.q[0]===cat)&&(!reviewOnly||(srs[x.i]&&srs[x.i].due<=now)));
+  if(reviewOnly&&pool.length===0){
+    $("result").style.display="block";$("quiz").style.display="none";
+    $("result").innerHTML="<div style='font-size:17px;font-weight:bold'>今は復習する問題がありません🎉</div><div style='margin-top:8px;color:#3d5064'>忘却曲線に沿って、解いた問題は1日→3日→7日→14日→30日後に復習に出てきます。</div>";
+    return;
+  }
+  deck=shuffle(pool).slice(0,Math.min(n,pool.length));
+  idx=0;score=0;
+  $("result").style.display="none";$("quiz").style.display="block";
+  show();
+}
+function show(){
+  answered=false;
+  const q=deck[idx].q;
+  $("qcat").textContent=q[0];
+  $("qcalc").style.display=q[1]?"":"none";
+  $("qnum").textContent=(idx+1)+" / "+deck.length;
+  $("qsrc").textContent="出典："+q[6]+" ITパスポート試験 公開問題";
+  $("q").textContent=q[2];
+  $("explain").style.display="none";
+  $("nextBtn").style.display="none";
+  $("score").textContent="現在のスコア: "+score+" / "+idx+"問正解";
+  const order=shuffle([0,1,2,3]);
+  $("choices").innerHTML="";
+  order.forEach((oi,pos)=>{
+    const b=document.createElement("button");
+    b.className="choice";
+    b.textContent="アイウエ"[pos]+"　"+q[3][oi];
+    b.onclick=()=>{
+      if(answered)return;answered=true;
+      const ok=oi===q[4];
+      if(ok)score++;
+      record(deck[idx].i,ok);
+      [...$("choices").children].forEach((c,i)=>{
+        c.disabled=true;
+        if(order[i]===q[4])c.classList.add("correct");
+        else if(i===pos)c.classList.add("wrong");
+      });
+      $("explain").style.display="block";
+      $("explain").textContent=(ok?"⭕ 正解！":"❌ 不正解")+"\n"+q[5]+"\n出典："+q[6]+" ITパスポート試験 公開問題（IPA）※選択肢の順序はシャッフルしています";
+      $("nextBtn").style.display="";
+      $("nextBtn").textContent=idx+1<deck.length?"次へ →":"結果を見る";
+    };
+    $("choices").appendChild(b);
+  });
+}
+$("nextBtn").onclick=()=>{
+  idx++;
+  if(idx<deck.length)show();
+  else{
+    $("quiz").style.display="none";
+    const r=$("result");r.style.display="block";
+    const pct=Math.round(score/deck.length*100);
+    r.innerHTML="<div style='font-size:20px;font-weight:bold'>結果: "+score+" / "+deck.length+"問正解（"+pct+"%）</div>"+
+      "<div style='margin-top:8px;color:#3d5064'>"+(pct>=60?"合格ライン（6割）超え。この調子！":"解説を読んで、もう一度挑戦しよう。")+"</div>";
+    $("score").textContent="";
+  }
+};
+$("startBtn").onclick=()=>start(+$("count").value);
+$("oneBtn").onclick=()=>start(1);
+$("reviewBtn").onclick=()=>start(20,true);
+updateReviewBtn();
+/* calculator */
+let expr="";
+const keys=["C","(",")","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",".","⌫","="];
+keys.forEach(k=>{
+  const b=document.createElement("button");
+  b.textContent=k;
+  b.setAttribute("aria-label","電卓 "+k);
+  if("÷×−+()".includes(k))b.className="op";
+  if(k==="=")b.className="eq";
+  b.onclick=()=>{
+    if(k==="C")expr="";
+    else if(k==="⌫")expr=expr.slice(0,-1);
+    else if(k==="="){
+      try{
+        const js=expr.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
+        if(!/^[0-9+\-*/.() ]+$/.test(js))throw 0;
+        const v=Function('"use strict";return('+js+')')();
+        expr=String(Math.round(v*1e10)/1e10);
+      }catch(e){expr="Error";}
+    }
+    else expr=(expr==="Error"?"":expr)+k;
+    $("calcDisp").textContent=expr||"0";
+  };
+  $("calcKeys").appendChild(b);
+});
+$("calcBtn").onclick=()=>{
+  const c=$("calc");
+  const open=c.style.display!=="block";
+  c.style.display=open?"block":"none";
+  $("calcBtn").setAttribute("aria-expanded",String(open));
+};
+</script>
+</body>
+</html>
