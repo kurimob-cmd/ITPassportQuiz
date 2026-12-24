@@ -79,6 +79,10 @@ footer{font-size:12.5px;color:#3d5064;margin-top:14px;text-align:center;line-hei
 <link rel="apple-touch-icon" href="./icon.svg">
 <style>
 #recPanel{margin-top:14px}
+.accSummary{margin-top:10px;font-size:14.5px;line-height:1.6}
+.accSummary b{font-size:17px}
+.accCats{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.accCat{border:1px solid #0003;border-radius:999px;padding:3px 9px;font-size:13px;background:#fff}
 .recBar{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:10px;background:#fff;padding:8px 0;box-shadow:0 6px 12px -8px #0006}
 .recBar b{font-size:16px}
 .recRow{height:68px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-bottom:1px solid #d5e0ec;padding:6px 2px;overflow:hidden}
@@ -106,6 +110,7 @@ footer{font-size:12.5px;color:#3d5064;margin-top:14px;text-align:center;line-hei
     <button class="sub2" id="reviewBtn">🔁 復習</button><button class="sub2" id="recBtn">📋 記録</button>
   </div>
   <div id="score" aria-live="polite"></div>
+<div id="accSummary" class="accSummary" aria-live="polite"></div>
   <div id="quiz" style="display:none">
     <div class="meta"><span class="tag" id="qcat"></span><span class="tag calc" id="qcalc" style="display:none">🧮 計算問題</span><span class="tag" id="qnum"></span><span class="tag src" id="qsrc"></span></div>
     <div id="q"></div>
@@ -116,6 +121,7 @@ footer{font-size:12.5px;color:#3d5064;margin-top:14px;text-align:center;line-hei
   <div id="result" style="display:none" aria-live="polite"></div>
 <section id="recPanel" style="display:none" aria-label="学習記録">
 <div class="recBar"><button class="sub2" id="recBack">← 戻る</button><b id="recTitle">学習記録</b></div>
+<div id="recAcc" class="accSummary" aria-live="polite"></div>
 <div id="recList"></div>
 <nav class="recPager" aria-label="学習記録ページ送り"><button class="sub2" id="recPrev">← 新しい</button><span id="recRange" aria-live="polite"></span><button class="sub2" id="recNext">古い →</button></nav>
 </section>
@@ -569,11 +575,16 @@ try{srs=JSON.parse(localStorage.getItem("itpassport.srs.v1")||"{}");}catch(e){}
 function saveSrs(){try{localStorage.setItem("itpassport.srs.v1",JSON.stringify(srs));}catch(e){}}
 function dueCount(){const now=Date.now();return Q.filter((q,i)=>srs[i]&&srs[i].due<=now).length;}
 function updateReviewBtn(){document.getElementById("reviewBtn").textContent="🔁 復習（"+dueCount()+"問）";}
+/* 累計正答率: 解答数n・正解数cを問題ごとに記録（旧記録はこれから数える） */
+function accStats(){let n=0,c=0,learned=0;const cats={};Object.keys(srs).forEach(k=>{const s=srs[k];if(!Q[k])return;learned++;if(!s.n)return;n+=s.n;c+=s.c||0;const cat=Q[k][0];cats[cat]=cats[cat]||{n:0,c:0};cats[cat].n+=s.n;cats[cat].c+=s.c||0;});return{n:n,c:c,learned:learned,cats:cats};}
+function accText(st){if(st.n)return "正答率 "+Math.round(st.c/st.n*100)+"%（"+st.c+" / "+st.n+"問）";return st.learned?"正答率はこれから記録します":"正答率はまだありません。問題を解くとここに出ます。";}
+function updateAcc(){const el=document.getElementById("accSummary");if(!el)return;const st=accStats();el.textContent="";const b=document.createElement("b");b.textContent=accText(st);el.appendChild(b);if(st.learned)el.appendChild(document.createTextNode(" ・ 学習済み "+st.learned+"問"));}
 function record(qi,ok){
   const cur=srs[qi]||{box:-1,due:0};
   cur.box=ok?Math.min(INTERVALS.length-1,cur.box+1):0;
   cur.due=Date.now()+INTERVALS[cur.box]*86400000;
-  srs[qi]=cur;saveSrs();updateReviewBtn();
+  cur.n=(cur.n||0)+1;cur.c=(cur.c||0)+(ok?1:0);
+  srs[qi]=cur;saveSrs();updateReviewBtn();updateAcc();
 }
 const $=id=>document.getElementById(id);
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -641,7 +652,7 @@ $("nextBtn").onclick=()=>{
 $("startBtn").onclick=()=>start(+$("count").value);
 $("oneBtn").onclick=()=>start(1);
 $("reviewBtn").onclick=()=>start(20,true);
-updateReviewBtn();
+updateReviewBtn();updateAcc();
 /* calculator */
 let expr="";
 const keys=["C","(",")","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",".","⌫","="];
@@ -683,10 +694,17 @@ function recCalc(){
   const bar=rp.querySelector(".recBar").offsetHeight+16;
   const pager=rp.querySelector(".recPager").offsetHeight+10;
   const top=Math.max(0,rp.getBoundingClientRect().top);
-  const avail=(window.visualViewport?visualViewport.height:innerHeight)-top-bar-pager-110;
+  const avail=(window.visualViewport?visualViewport.height:innerHeight)-top-bar-pager-($("recAcc")?($("recAcc").offsetHeight+10):0)-110;
   recSize=Math.max(3,Math.min(20,Math.floor(avail/68)||3));
 }
 function recRender(){
+  const st=accStats(),ra=$("recAcc");ra.textContent="";
+  const b=document.createElement("b");b.textContent="累計"+accText(st);ra.appendChild(b);
+  const cats=Object.keys(st.cats).sort((a,b2)=>st.cats[b2].n-st.cats[a].n);
+  if(cats.length){const w=document.createElement("div");w.className="accCats";
+    cats.forEach(cat=>{const s=st.cats[cat],sp=document.createElement("span");sp.className="accCat";
+      sp.textContent=cat+" "+Math.round(s.c/s.n*100)+"%（"+s.c+"/"+s.n+"）";w.appendChild(sp);});
+    ra.appendChild(w);}
   recCalc();
   const pages=Math.max(1,Math.ceil(recItems.length/recSize));
   recPage=Math.max(0,Math.min(recPage,pages-1));
@@ -697,7 +715,7 @@ function recRender(){
     const q=document.createElement("div");q.className="recQ";q.textContent=it.q;
     const m=document.createElement("div");m.className="recMeta";
     const due=it.due<=Date.now()?"復習どき":"次回 "+new Date(it.due).toLocaleDateString("ja-JP",{month:"numeric",day:"numeric"});
-    m.textContent=it.cat+" ・ 箱"+(it.box+1)+" ・ "+due;
+    m.textContent=it.cat+" ・ 箱"+(it.box+1)+" ・ "+due+(it.n?" ・ 正答 "+it.c+"/"+it.n:"");
     d.append(q,m);list.appendChild(d);
   });
   $("recTitle").textContent="学習記録（"+recItems.length+"問）";
@@ -705,7 +723,7 @@ function recRender(){
   $("recPrev").disabled=recPage<=0;$("recNext").disabled=recPage>=pages-1;
 }
 function recOpen(){
-  recItems=Object.keys(srs).map(k=>({i:+k,box:srs[k].box,due:srs[k].due,cat:Q[k][0],q:Q[k][2]}))
+  recItems=Object.keys(srs).map(k=>({i:+k,box:srs[k].box,due:srs[k].due,n:srs[k].n||0,c:srs[k].c||0,cat:Q[k][0],q:Q[k][2]}))
     .filter(x=>Q[x.i]).sort((a,b)=>a.due-b.due);
   recPage=0;$("quiz").style.display="none";$("result").style.display="none";$("score").textContent="";
   rp.style.display="block";window.scrollTo({top:rp.getBoundingClientRect().top+scrollY-8});requestAnimationFrame(recRender);
