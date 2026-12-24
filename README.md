@@ -29,3 +29,8 @@ ITパスポート試験の公開過去問397問（令和5〜8年度）を、無�
 - [介護福祉士国家試験 過去問クイズ（無料・解説付き）](https://kurimob-cmd.github.io/KaigoFukushiQuiz/)
 - [応用情報技術者試験 過去問クイズ（午前・無料・解説付き）](https://kurimob-cmd.github.io/OyoJohoQuiz/)
 - [情報セキュリティマネジメント試験（SG）過去問クイズ（無料・解説付き）](https://kurimob-cmd.github.io/SgQuiz/)
+
+
+## PWA
+
+ブラウザのメニューから「ホーム画面に追加」すると、アプリのように起動できます。一度開けばオフラインでも使えます。記録は端末の中だけに保存されます。

@@ -69,6 +69,25 @@ footer{font-size:12.5px;color:#3d5064;margin-top:14px;text-align:center;line-hei
 .related a{display:flex;align-items:center;min-height:44px;padding:6px 10px;border-radius:10px;color:#1d4470;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .related a:hover{background:#eef2f7}
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1d6fb8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ITパスポート">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<style>
+#recPanel{margin-top:14px}
+.recBar{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:10px;background:#fff;padding:8px 0;box-shadow:0 6px 12px -8px #0006}
+.recBar b{font-size:16px}
+.recRow{height:68px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-bottom:1px solid #d5e0ec;padding:6px 2px;overflow:hidden}
+.recQ{font-size:14.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.recMeta{font-size:12.5px;color:#4a5d70}
+.recPager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.recPager span{font-size:13.5px;color:#4a5d70;white-space:nowrap}
+.recPager button:disabled{opacity:.45;cursor:default}
+</style>
 </head>
 <body>
 <h1>📗 ITパスポート 過去問クイズ</h1>
@@ -84,7 +103,7 @@ footer{font-size:12.5px;color:#3d5064;margin-top:14px;text-align:center;line-hei
     <select id="count"><option>10</option><option>20</option><option>50</option><option value="397">全397問</option></select>
     <button id="startBtn">スタート</button>
     <button class="sub2" id="oneBtn">1問だけ</button>
-    <button class="sub2" id="reviewBtn">🔁 復習</button>
+    <button class="sub2" id="reviewBtn">🔁 復習</button><button class="sub2" id="recBtn">📋 記録</button>
   </div>
   <div id="score" aria-live="polite"></div>
   <div id="quiz" style="display:none">
@@ -95,6 +114,12 @@ footer{font-size:12.5px;color:#3d5064;margin-top:14px;text-align:center;line-hei
     <div class="row"><button id="nextBtn" style="display:none">次へ →</button></div>
   </div>
   <div id="result" style="display:none" aria-live="polite"></div>
+<section id="recPanel" style="display:none" aria-label="学習記録">
+<div class="recBar"><button class="sub2" id="recBack">← 戻る</button><b id="recTitle">学習記録</b></div>
+<div id="recList"></div>
+<nav class="recPager" aria-label="学習記録ページ送り"><button class="sub2" id="recPrev">← 新しい</button><span id="recRange" aria-live="polite"></span><button class="sub2" id="recNext">古い →</button></nav>
+</section>
+
 </main>
 
 <section class="info" aria-label="このアプリについて">
@@ -563,7 +588,7 @@ function start(n,reviewOnly){
   }
   deck=shuffle(pool).slice(0,Math.min(n,pool.length));
   idx=0;score=0;
-  $("result").style.display="none";$("quiz").style.display="block";
+  $("result").style.display="none";$("recPanel").style.display="none";$("quiz").style.display="block";
   show();
 }
 function show(){
@@ -648,6 +673,53 @@ $("calcBtn").onclick=()=>{
   c.style.display=open?"block":"none";
   $("calcBtn").setAttribute("aria-expanded",String(open));
 };
+</script>
+<script>
+/* 学習記録一覧: 画面高さから無スクロール件数を自動決定（TimeTrial方式） */
+(function(){
+let recPage=0,recSize=5,recItems=[];
+const rp=$("recPanel");
+function recCalc(){
+  const bar=rp.querySelector(".recBar").offsetHeight+16;
+  const pager=rp.querySelector(".recPager").offsetHeight+10;
+  const top=Math.max(0,rp.getBoundingClientRect().top);
+  const avail=(window.visualViewport?visualViewport.height:innerHeight)-top-bar-pager-110;
+  recSize=Math.max(3,Math.min(20,Math.floor(avail/68)||3));
+}
+function recRender(){
+  recCalc();
+  const pages=Math.max(1,Math.ceil(recItems.length/recSize));
+  recPage=Math.max(0,Math.min(recPage,pages-1));
+  const list=$("recList");list.innerHTML="";
+  if(!recItems.length){const d=document.createElement("div");d.className="recRow";d.textContent="まだ記録がありません。問題を解くとここに残ります。";list.appendChild(d)}
+  recItems.slice(recPage*recSize,(recPage+1)*recSize).forEach(it=>{
+    const d=document.createElement("div");d.className="recRow";
+    const q=document.createElement("div");q.className="recQ";q.textContent=it.q;
+    const m=document.createElement("div");m.className="recMeta";
+    const due=it.due<=Date.now()?"復習どき":"次回 "+new Date(it.due).toLocaleDateString("ja-JP",{month:"numeric",day:"numeric"});
+    m.textContent=it.cat+" ・ 箱"+(it.box+1)+" ・ "+due;
+    d.append(q,m);list.appendChild(d);
+  });
+  $("recTitle").textContent="学習記録（"+recItems.length+"問）";
+  $("recRange").textContent=recItems.length?(recPage*recSize+1)+"〜"+Math.min(recItems.length,(recPage+1)*recSize)+" / "+recItems.length+"問":"0問";
+  $("recPrev").disabled=recPage<=0;$("recNext").disabled=recPage>=pages-1;
+}
+function recOpen(){
+  recItems=Object.keys(srs).map(k=>({i:+k,box:srs[k].box,due:srs[k].due,cat:Q[k][0],q:Q[k][2]}))
+    .filter(x=>Q[x.i]).sort((a,b)=>a.due-b.due);
+  recPage=0;$("quiz").style.display="none";$("result").style.display="none";$("score").textContent="";
+  rp.style.display="block";window.scrollTo({top:rp.getBoundingClientRect().top+scrollY-8});requestAnimationFrame(recRender);
+}
+$("recBtn").onclick=recOpen;
+$("recBack").onclick=()=>{rp.style.display="none";window.scrollTo({top:0})};
+$("recPrev").onclick=()=>{recPage--;recRender()};
+$("recNext").onclick=()=>{recPage++;recRender()};
+let rz;addEventListener("resize",()=>{if(rp.style.display==="none")return;clearTimeout(rz);rz=setTimeout(()=>{const first=recPage*recSize;recCalc();recPage=Math.floor(first/recSize);recRender()},150)});
+})();
+</script>
+<!--pwa--><script>
+if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
 </script>
 </body>
 </html>
